@@ -1645,7 +1645,7 @@ async function downloadAllPapers49() {
     const files = [
         './journal_club_papers/P49_GuoyangBian_20261229/Data-Driven_Disassembly_Line_Allocation_via_RoBERTa_Fine-Tuning_and_Reinforcement_Learning(1).pdf',
         './journal_club_papers/P49_GuoyangBian_20261229/Human-in-the-loop dynamic disassembly replanning under uncertainty with language-based preference alignment(1).pdf',
-        './journal_club_papers/P47_YixiWei_20261215/Leveraging_Large_Language_Models_to_Empower_Bayesian_Networks_for_Reliable_Human-Robot_Collaborative_Disassembly_Sequence_Planning_in_Remanufacturing(1).pdf'
+        './journal_club_papers/P49_GuoyangBian_20261229/Leveraging_Large_Language_Models_to_Empower_Bayesian_Networks_for_Reliable_Human-Robot_Collaborative_Disassembly_Sequence_Planning_in_Remanufacturing(1).pdf'
     ];
 
     try {
