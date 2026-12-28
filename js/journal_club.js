@@ -1637,3 +1637,33 @@ async function downloadAllPapers48() {
         alert('Failed to download files. Please check the file paths or try again later.');
     }
 }
+async function downloadAllPapers49() {
+    const zip = new JSZip();
+    const folder = zip.folder("P49_GuoyangBian_20261229"); // 创建一个文件夹来存储所有论文
+
+    // 定义所有文件的路径
+    const files = [
+        './journal_club_papers/P49_GuoyangBian_20261229/Data-Driven_Disassembly_Line_Allocation_via_RoBERTa_Fine-Tuning_and_Reinforcement_Learning(1).pdf',
+        './journal_club_papers/P49_GuoyangBian_20261229/Human-in-the-loop dynamic disassembly replanning under uncertainty with language-based preference alignment(1).pdf',
+        './journal_club_papers/P47_YixiWei_20261215/Leveraging_Large_Language_Models_to_Empower_Bayesian_Networks_for_Reliable_Human-Robot_Collaborative_Disassembly_Sequence_Planning_in_Remanufacturing(1).pdf'
+    ];
+
+    try {
+        // 下载每个文件并将其添加到zip文件中
+        for (const file of files) {
+            const response = await fetch(file);
+            if (!response.ok) throw new Error(`Failed to fetch ${file}`);
+            const blob = await response.blob();
+            const fileName = file.split('/').pop(); // 从路径中提取文件名
+            folder.file(fileName, blob); // 将每个文件添加到zip文件夹中
+        }
+
+        // 生成ZIP文件并触发下载
+        zip.generateAsync({ type: 'blob' }).then(function(content) {
+            saveAs(content, "Papers_GuoyangBian_20261229"); // 使用FileSaver.js保存文件
+        });
+    } catch (error) {
+        console.error('Error downloading files:', error);
+        alert('Failed to download files. Please check the file paths or try again later.');
+    }
+}
